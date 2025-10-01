@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Pilihan Ganda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 Quiz Interaktif</h1>
+
+    <div id="start-container">
+      <p>Tekan tombol di bawah untuk memulai quiz!</p>
+      <button onclick="mulaiQuiz()">Mulai Quiz</button>
+    </div>
+
+    <div id="quiz-container" style="display:none;">
+      <p id="soal"></p>
+      <div id="pilihan"></div>
+      <p id="feedback"></p>
+      <button id="nextBtn" onclick="pertanyaanBerikutnya()" style="display:none;">Pertanyaan Berikutnya</button>
+    </div>
+
+    <div id="result-container" style="display:none;">
+      <h2>🎉 Quiz Selesai!</h2>
+      <p id="skor"></p>
+      <button onclick="ulangQuiz()">Main Lagi</button>
+    </div>
+  </div>
+
+  <script>
+    const pertanyaan = [
+      {
+        soal: "Planet terbesar di tata surya adalah?",
+        pilihan: ["Bumi", "Jupiter", "Saturnus"],
+        jawaban: "Jupiter"
+      },
+      {
+        soal: "Siapa penemu lampu pijar?",
+        pilihan: ["Nikola Tesla", "Thomas Edison", "Albert Einstein"],
+        jawaban: "Thomas Edison"
+      },
+      {
+        soal: "Hewan tercepat di darat adalah?",
+        pilihan: ["Cheetah", "Singa", "Kuda"],
+        jawaban: "Cheetah"
+      },
+      {
+        soal: "Gunung tertinggi di dunia adalah?",
+        pilihan: ["Kilimanjaro", "Everest", "Elbrus"],
+        jawaban: "Everest"
+      }
+    ];
+
+    let indeks = 0;
+    let skor = 0;
+
+    function mulaiQuiz() {
+      document.getElementById("start-container").style.display = "none";
+      document.getElementById("quiz-container").style.display = "block";
+      tampilkanPertanyaan();
+    }
+
+    function tampilkanPertanyaan() {
+      document.getElementById("soal").innerText = pertanyaan[indeks].soal;
+      let pilihanDiv = document.getElementById("pilihan");
+      pilihanDiv.innerHTML = "";
+
+      pertanyaan[indeks].pilihan.forEach(p => {
+        let btn = document.createElement("button");
+        btn.innerText = p;
+        btn.onclick = () => cekJawaban(p);
+        pilihanDiv.appendChild(btn);
+      });
+
+      document.getElementById("feedback").innerText = "";
+      document.getElementById("nextBtn").style.display = "none";
+    }
+
+    function cekJawaban(pilihan) {
+      if (pilihan === pertanyaan[indeks].jawaban) {
+        document.getElementById("feedback").innerText = "✅ Benar!";
+        skor++;
+      } else {
+        document.getElementById("feedback").innerText = "❌ Salah! Jawaban benar: " + pertanyaan[indeks].jawaban;
+      }
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function pertanyaanBerikutnya() {
+      indeks++;
+      if (indeks < pertanyaan.length) {
+        tampilkanPertanyaan();
+      } else {
+        document.getElementById("quiz-container").style.display = "none";
+        document.getElementById("result-container").style.display = "block";
+        document.getElementById("skor").innerText = "Skor akhir kamu: " + skor + " / " + pertanyaan.length;
+      }
+    }
+
+    function ulangQuiz() {
+      indeks = 0;
+      skor = 0;
+      document.getElementById("result-container").style.display = "none";
+      document.getElementById("start-container").style.display = "block";
+    }
+  </script>
+</body>
+</html>

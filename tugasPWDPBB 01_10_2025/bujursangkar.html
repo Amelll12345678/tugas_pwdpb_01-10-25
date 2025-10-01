@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Menghitung Luas dan Keliling Bujur Sangkar</title>
+    <script type="text/javascript">
+        function hitungBujurSangkar() {
+            let sisi = parseFloat(document.getElementById("sisi").value);
+
+            if (isNaN(sisi) || sisi <= 0) {
+                alert("Masukkan angka positif untuk sisi!");
+                return;
+            }
+
+            let luas = sisi * sisi;
+            let keliling = 4 * sisi;
+
+            document.getElementById("luas").value = luas.toFixed(2);
+            document.getElementById("keliling").value = keliling.toFixed(2);
+
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let margin = 40;
+            let maxSize = Math.min(canvas.width, canvas.height) - margin * 2;
+            let scale = maxSize / sisi;
+            if (scale > 1) scale = 1; 
+            let drawSize = sisi * scale;
+
+            let startX = (canvas.width - drawSize) / 2;
+            let startY = (canvas.height - drawSize) / 2;
+
+            ctx.beginPath();
+            ctx.rect(startX, startY, drawSize, drawSize);
+            ctx.fillStyle = "lightcoral";
+            ctx.fill();
+            ctx.strokeStyle = "black";
+            ctx.stroke();
+
+            ctx.fillStyle = "black";
+            ctx.font = "14px Arial";
+            ctx.fillText("Sisi = " + sisi, 10, 20);
+            ctx.fillText("Luas = " + luas.toFixed(2), 10, 40);
+            ctx.fillText("Keliling = " + keliling.toFixed(2), 10, 60);
+        }
+    </script>
+</head>
+<body>
+    <h3>Menghitung Luas dan Keliling Bujur Sangkar</h3>
+    <form>
+        <table>
+            <tr>
+                <td>Sisi</td>
+                <td>:</td>
+                <td><input type="text" id="sisi" name="sisi" placeholder="Masukkan panjang sisi"></td>
+            </tr>
+            <tr>
+                <td>Luas</td>
+                <td>:</td>
+                <td><input type="text" id="luas" name="luas" disabled size="12"></td>
+            </tr>
+            <tr>
+                <td>Keliling</td>
+                <td>:</td>
+                <td><input type="text" id="keliling" name="keliling" disabled size="12"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>
+                    <input type="button" value="Hitung" onclick="hitungBujurSangkar()">
+                    <input type="reset" value="Reset" onclick="document.getElementById('myCanvas').getContext('2d').clearRect(0,0,document.getElementById('myCanvas').width,document.getElementById('myCanvas').height)">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <h4>Gambar Bujur Sangkar</h4>
+    <canvas id="myCanvas" width="400" height="300" style="border:1px solid black;"></canvas>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Menghitung Luas dan Keliling Jajar Genjang</title>
+    <script type="text/javascript">
+        function hitungJajarGenjang() {
+            let alas = parseFloat(document.getElementById("alas").value);
+            let tinggi = parseFloat(document.getElementById("tinggi").value);
+            let sisiMiring = parseFloat(document.getElementById("sisimiring").value);
+
+            if (isNaN(alas) || isNaN(tinggi) || isNaN(sisiMiring) || alas <= 0 || tinggi <= 0 || sisiMiring <= 0) {
+                alert("Masukkan angka positif untuk alas, tinggi, dan sisi miring!");
+                return;
+            }
+
+            let luas = alas * tinggi;
+            let keliling = 2 * (alas + sisiMiring);
+
+            document.getElementById("luas").value = luas.toFixed(2);
+            document.getElementById("keliling").value = keliling.toFixed(2);
+
+            var canvas = document.getElementById("myCanvas");
+            var ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let maxWidth = canvas.width - 60;
+            let maxHeight = canvas.height - 80;
+            let scale = Math.min(maxWidth / alas, maxHeight / tinggi);
+
+            let scaledAlas = alas * scale;
+            let scaledTinggi = tinggi * scale;
+            let offset = sisiMiring * 0.5 * scale;
+
+            let startX = 80;
+            let baseY = canvas.height - 40;
+
+            let x1 = startX, y1 = baseY;
+            let x2 = startX + scaledAlas, y2 = baseY;
+            let x3 = startX + scaledAlas + offset, y3 = baseY - scaledTinggi;
+            let x4 = startX + offset, y4 = baseY - scaledTinggi;
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.lineTo(x3, y3);
+            ctx.lineTo(x4, y4);
+            ctx.closePath();
+
+            ctx.fillStyle = "lightgreen";
+            ctx.fill();
+            ctx.strokeStyle = "black";
+            ctx.stroke();
+
+            ctx.fillStyle = "black";
+            ctx.font = "14px Arial";
+            ctx.fillText("Luas = " + luas.toFixed(2), 10, 20);
+            ctx.fillText("Keliling = " + keliling.toFixed(2), 10, 40);
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <h3>Menghitung Luas dan Keliling Jajar Genjang</h3>
+        <table>
+            <tr>
+                <td>Alas</td>
+                <td>:</td>
+                <td><input type="text" id="alas" name="alas"></td>
+            </tr>
+            <tr>
+                <td>Tinggi</td>
+                <td>:</td>
+                <td><input type="text" id="tinggi" name="tinggi"></td>
+            </tr>
+            <tr>
+                <td>Sisi Miring</td>
+                <td>:</td>
+                <td><input type="text" id="sisimiring" name="sisimiring"></td>
+            </tr>
+            <tr>
+                <td>Luas</td>
+                <td>:</td>
+                <td><input type="text" id="luas" name="luas" disabled size="10"></td>
+            </tr>
+            <tr>
+                <td>Keliling</td>
+                <td>:</td>
+                <td><input type="text" id="keliling" name="keliling" disabled size="10"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td><input type="button" value="Hitung" onclick="hitungJajarGenjang()"></td>
+            </tr>
+        </table>
+    </form>
+
+    <h4>Gambar Jajar Genjang</h4>
+    <canvas id="myCanvas" width="500" height="300" style="border:1px solid black;"></canvas>
+</body>
+</html>

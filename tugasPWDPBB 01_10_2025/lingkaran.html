@@ -1,0 +1,126 @@
+<html>
+<head>
+<title>Menghitung Luas dan Keliling Lingkaran</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+    form {
+        background: #fff;
+        padding: 24px 32px;
+        margin: 40px auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        max-width: 400px;
+    }
+    h4 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #333;
+    }
+    table {
+        width: 100%;
+    }
+    td {
+        padding: 8px 4px;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    input[type="button"] {
+        background: #007bff;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background 0.2s;
+    }
+    input[type="button"]:hover {
+        background: #0056b3;
+    }
+    .rumus {
+        background: #e9ecef;
+        padding: 12px 18px;
+        border-radius: 6px;
+        margin: 40px auto 0 auto;
+        max-width: 400px;
+        font-size: 1em;
+        color: #333;
+    }
+</style>
+<script type="text/javascript">
+    function hitungLingkaran() {
+        var r = parseFloat(document.getElementById("jari").value);
+        var luas = Math.PI * r * r;
+        var keliling = 2 * Math.PI * r;
+
+        document.getElementById("luas").value = luas.toFixed(2);
+        document.getElementById("keliling").value = keliling.toFixed(2);
+
+        drawLingkaran(r);
+    }
+
+    function drawLingkaran(r) {
+        var canvas = document.getElementById("myCanvas");
+        var ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.beginPath();
+        ctx.arc(130, 100, r*5, 0, 2 * Math.PI);
+        ctx.strokeStyle = "#007bff";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = "#e9ecef";
+        ctx.fill();
+
+        ctx.fillStyle = "#333";
+        ctx.font = "14px Arial";
+        ctx.fillText("r", 135 + r*5/2, 100);
+    }
+</script>
+</head>
+<body>
+    <div class="rumus">
+        <b>Rumus Lingkaran:</b><br>
+        Luas = π × r²<br>
+        Keliling = 2 × π × r
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:24px;">
+        <canvas id="myCanvas" width="260" height="200" style="background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);"></canvas>
+    </div>
+   <form>
+    <h4>Menghitung Luas dan Keliling Lingkaran</h4>
+      <table>
+         <tr>
+              <td>Jari-jari (r)</td>
+              <td>:</td>
+              <td><input type="text" id="jari" name="jari"></td>
+         </tr>
+         <tr>
+              <td>Luas</td>
+              <td>:</td>
+              <td><input type="text" id="luas" name="luas" disabled="true"></td>
+         </tr>
+         <tr>
+              <td>Keliling</td>
+              <td>:</td>
+              <td><input type="text" id="keliling" name="keliling" disabled="true"></td>
+         </tr>
+         <tr>
+              <td></td>
+              <td></td>
+              <td><input type="button" value="Hitung Luas & Keliling" onClick="hitungLingkaran()"></td>
+         </tr>
+        </table>
+    </form>
+</body>
+</html>

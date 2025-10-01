@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Menghitung Luas dan Keliling Persegi Panjang</title>
+    <script type="text/javascript">
+        function hitungluaskeliling() {
+            let panjang = parseFloat(document.getElementById("panjang").value);
+            let lebar = parseFloat(document.getElementById("lebar").value);
+
+            if (isNaN(panjang) || isNaN(lebar)) {
+                alert("Harap masukkan angka yang valid untuk panjang dan lebar!");
+                return;
+            }
+
+            let luas = panjang * lebar;
+            let keliling = 2 * (panjang + lebar);
+
+            document.getElementById("luas").value = luas;
+            document.getElementById("keliling").value = keliling;
+
+            var canvas = document.getElementById("myCanvas");
+            var ctx = canvas.getContext("2d");
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.beginPath();
+            ctx.rect(50, 50, panjang, lebar);
+            ctx.fillStyle = "lightblue";
+            ctx.fill();
+            ctx.stroke();
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <h4>Menghitung Luas dan Keliling Persegi Panjang</h4>
+        <table>
+            <tr>
+                <td>Panjang</td>
+                <td>:</td>
+                <td><input type="text" id="panjang" name="panjang"></td>
+            </tr>
+            <tr>
+                <td>Lebar</td>
+                <td>:</td>
+                <td><input type="text" id="lebar" name="lebar"></td>
+            </tr> 
+            <tr>
+                <td>Luas</td>
+                <td>:</td>
+                <td><input type="text" id="luas" name="luas" disabled size="10"></td>
+            </tr>
+            <tr>
+                <td>Keliling</td>
+                <td>:</td>
+                <td><input type="text" id="keliling" name="keliling" disabled size="10"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td><input type="button" value="Hitung" onclick="hitungluaskeliling()"></td>
+            </tr>
+        </table>
+    </form>
+
+    <h4>Gambar Persegi Panjang</h4>
+    <canvas id="myCanvas" width="400" height="300" style="border:1px solid black;"></canvas>
+</body>
+</html>
